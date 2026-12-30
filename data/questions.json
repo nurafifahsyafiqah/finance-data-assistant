@@ -1,0 +1,8 @@
+[
+  { "question": "Which vendors did we spend the most with?", "sql": "SELECT v.name AS vendor, ROUND(SUM(i.amount), 2) AS spend_rm FROM invoices i JOIN vendors v ON v.id = i.vendor_id WHERE i.status <> 'rejected' GROUP BY v.id ORDER BY spend_rm DESC" },
+  { "question": "How much did we spend each month?", "sql": "SELECT strftime('%Y-%m', invoice_date) AS month, ROUND(SUM(amount), 2) AS spend_rm FROM invoices WHERE status <> 'rejected' GROUP BY month ORDER BY month" },
+  { "question": "Which invoices are overdue?", "sql": "SELECT i.invoice_number, v.name AS vendor, i.due_date, i.amount FROM invoices i JOIN vendors v ON v.id = i.vendor_id WHERE i.status IN ('pending', 'approved') AND i.due_date < '2026-12-31' ORDER BY i.due_date" },
+  { "question": "What is the total spend for each department?", "sql": "SELECT department, ROUND(SUM(amount), 2) AS spend_rm FROM invoices WHERE status <> 'rejected' GROUP BY department ORDER BY spend_rm DESC" },
+  { "question": "How many invoices were rejected?", "sql": "SELECT COUNT(*) AS rejected FROM invoices WHERE status = 'rejected'" },
+  { "question": "On average, how many days after the due date do we pay late invoices?", "sql": "SELECT ROUND(AVG(julianday(paid_date) - julianday(due_date)), 1) AS average_days_late FROM invoices WHERE status = 'paid' AND paid_date > due_date" }
+]
