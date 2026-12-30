@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance data assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Finance data assistant</h1><p id="mode" role="status"></p></header>
+  <main>
+    <form id="ask">
+      <label for="question">Ask about 2026 invoices</label>
+      <div class="row"><input id="question" maxlength="500" required autocomplete="off"><button id="send">Ask</button></div>
+    </form>
+    <div class="layout">
+      <nav aria-labelledby="samples-title"><h2 id="samples-title">Sample questions</h2><ul id="samples"></ul></nav>
+      <section id="output" aria-live="polite"><p class="muted">Choose a sample question to see its answer and the SQL behind it.</p></section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
