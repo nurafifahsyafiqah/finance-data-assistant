@@ -1,0 +1,14 @@
+{
+  "name": "finance-data-assistant",
+  "version": "1.0.0",
+  "description": "Ask a finance database questions in plain English. AI writes the SQL, and code checks it before and after it runs.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "eval": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/eval.js"
+  }
+}
